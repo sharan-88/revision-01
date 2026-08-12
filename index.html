@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Array & String Pattern Cheat Sheet</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: #1c2230;
+    font-size: 10.3px;
+    line-height: 1.45;
+  }
+  h1, h2, h3, h4 { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; margin: 0; }
+  code, .mono, pre { font-family: 'Consolas', 'Courier New', monospace; }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    height: 265mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(160deg, #10182b 0%, #1b2a4a 45%, #0f3d5c 100%);
+    color: #fff;
+    border-radius: 6px;
+  }
+  .cover .tag { letter-spacing: 4px; font-size: 12px; color: #7fd8ff; font-weight: 600; margin-bottom: 18px; }
+  .cover h1 { font-size: 40px; font-weight: 800; line-height: 1.15; }
+  .cover h1 span { color: #ffd166; }
+  .cover .sub { margin-top: 16px; font-size: 14px; color: #cfe3ff; max-width: 480px; }
+  .cover .footer { margin-top: 46px; font-size: 10px; color: #8fa6c7; }
+  .cover .badges { margin-top: 34px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 520px; }
+  .cover .badge { border: 1px solid #3f5a86; padding: 5px 12px; border-radius: 20px; font-size: 9.5px; color: #cfe3ff; }
+
+  .page-break { page-break-before: always; }
+  .avoid-break { page-break-inside: avoid; }
+
+  /* ---------- Section headers ---------- */
+  .layer-head {
+    background: #10182b;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .layer-head .num { font-size: 10px; color: #7fd8ff; letter-spacing: 2px; font-weight: 700; }
+  .layer-head h2 { font-size: 17px; font-weight: 800; }
+
+  .fam-head {
+    background: #eef2fb;
+    border-left: 5px solid #2e5aac;
+    padding: 6px 10px;
+    margin: 16px 0 8px 0;
+    border-radius: 3px;
+  }
+  .fam-head h3 { font-size: 13.5px; color: #10182b; font-weight: 800; }
+  .fam-head .pr { font-size: 9px; margin-left: 6px; }
+
+  h4.sub { font-size: 10.5px; font-weight: 800; color: #2e5aac; margin: 8px 0 4px 0; text-transform: uppercase; letter-spacing: .5px; }
+
+  /* ---------- flow diagram boxes ---------- */
+  .flowbox {
+    background: #f7f9fd;
+    border: 1px solid #d7e0f2;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 6px 0;
+  }
+  .fnode {
+    display: inline-block;
+    background: #2e5aac;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 9.5px;
+    margin: 2px 3px;
+  }
+  .fnode.alt { background: #0f8b6c; }
+  .fnode.warn { background: #b3541e; }
+  .fnode.grey { background: #55617a; }
+  .arrow { color: #8b95ab; font-weight: 700; margin: 0 3px; }
+
+  pre.tree {
+    background: #0f1524;
+    color: #d7e6ff;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 9px;
+    line-height: 1.35;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  pre.code {
+    background: #0f1524;
+    color: #c8f0d0;
+    padding: 9px 11px;
+    border-radius: 6px;
+    font-size: 8.6px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    margin: 4px 0 10px 0;
+  }
+  pre.code .cm { color: #7f8aa8; }
+
+  /* ---------- tables ---------- */
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px 0; font-size: 9.3px; }
+  th { background: #10182b; color: #fff; padding: 5px 6px; text-align: left; font-size: 9px; }
+  td { padding: 5px 6px; border-bottom: 1px solid #e3e8f2; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f9fd; }
+  td.mono, th.mono { font-family: 'Consolas', monospace; }
+
+  .grid2 { display: flex; gap: 12px; }
+  .grid2 > div { flex: 1; }
+
+  .card {
+    border: 1px solid #d7e0f2;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    background: #fff;
+  }
+  .card .k { font-weight: 800; color: #2e5aac; font-size: 9px; text-transform: uppercase; letter-spacing: .4px; }
+  .card .v { margin-top: 2px; }
+
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 8.5px; font-weight: 700; color: #fff; }
+  .p-red { background: #c0392b; }
+  .p-orange { background: #d68910; }
+  .p-green { background: #1e8449; }
+
+  .signalbox {
+    background: #fff7e6;
+    border: 1px dashed #d68910;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-size: 9.3px;
+  }
+  .signalbox .k { color: #a15c00; font-weight: 800; font-size: 9px; text-transform: uppercase; }
+
+  .trap {
+    background: #fdecea;
+    border-left: 4px solid #c0392b;
+    padding: 6px 9px;
+    border-radius: 3px;
+    margin: 6px 0;
+    font-size: 9.3px;
+  }
+  .trap .k { color: #922b21; font-weight: 800; font-size: 9px; text-transform: uppercase; }
+
+  .toc { columns: 2; column-gap: 24px; }
+  .toc a { text-decoration: none; color: #1c2230; }
+  .toc-item { font-size: 10px; padding: 3px 0; border-bottom: 1px dotted #cfd7e6; break-inside: avoid; }
+  .toc-item .n { color: #2e5aac; font-weight: 700; }
+
+  .footnote { font-size: 8.5px; color: #6b7488; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="tag">DSA &nbsp;•&nbsp; COMPETITIVE PROGRAMMING &nbsp;•&nbsp; REVISION</div>
+  <h1>ARRAY &amp; STRING<br><span>PATTERN RECOGNITION</span><br>CHEAT SHEET</h1>
+  <div class="sub">A decision-tree-first guide for linear data types. Built to answer one question fast: <b>"I just opened a new problem — what pattern is this?"</b></div>
+  <div class="badges">
+    <div class="badge">Sliding Window</div><div class="badge">Prefix Sum</div><div class="badge">Two Pointers</div>
+    <div class="badge">Binary Search</div><div class="badge">Intervals</div><div class="badge">Heap</div>
+    <div class="badge">Monotonic Stack</div><div class="badge">Greedy</div><div class="badge">Sorting</div>
+    <div class="badge">Cyclic Sort / XOR</div>
+  </div>
+  <div class="footer">Layer 1 Master Chart &nbsp;→&nbsp; Layer 2 Family Table &nbsp;→&nbsp; Layer 3 Mini Charts &nbsp;→&nbsp; Layer 4 Template Bank</div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="page-break"></div>
+<div class="layer-head"><h2>Contents</h2></div>
+<div class="toc">
+  <div class="toc-item"><span class="n">L1</span> Master Flowchart</div>
+  <div class="toc-item"><span class="n">L2</span> Pattern Family Table</div>
+  <div class="toc-item"><span class="n">L3</span> Sliding Window — detailed</div>
+  <div class="toc-item"><span class="n">L3</span> Prefix Techniques — detailed</div>
+  <div class="toc-item"><span class="n">L3</span> Two Pointers — detailed</div>
+  <div class="toc-item"><span class="n">L3</span> Binary Search — detailed</div>
+  <div class="toc-item"><span class="n">L3</span> Intervals — detailed</div>
+  <div class="toc-item"><span class="n">L3</span> Heap — detailed</div>
+  <div class="toc-item"><span class="n">L3</span> Monotonic Stack — detailed</div>
+  <div class="toc-item"><span class="n">L3</span> HashMap — supporting technique</div>
+  <div class="toc-item"><span class="n">L3</span> Sorting — detailed</div>
+  <div class="toc-item"><span class="n">L3</span> Greedy — detailed</div>
+  <div class="toc-item"><span class="n">L3</span> Special Value / Index Patterns</div>
+  <div class="toc-item"><span class="n">L3</span> Partitioning</div>
+  <div class="toc-item"><span class="n">L3</span> Range / Data Structure Section</div>
+  <div class="toc-item"><span class="n">L3</span> Kadane, Divide &amp; Conquer, Backtracking, DP (pointers)</div>
+  <div class="toc-item"><span class="n">L4</span> Template Bank (Python)</div>
+  <div class="toc-item"><span class="n">QR</span> Signal-Word Quick Reference</div>
+</div>
+
+<!-- ============ LAYER 1 ============ -->
+<div class="page-break"></div>
+<div class="layer-head"><div><span class="num">LAYER 1</span><h2>Master Flowchart</h2></div><div class="num">HIGH-LEVEL MAP ONLY</div></div>
+
+<div class="flowbox avoid-break">
+<pre class="tree">
+                              ARRAY / STRING PROBLEM
+                                       │
+                       What is the core structural property?
+        ┌───────────────┬───────────────┬───────────────┬────────────────┬───────────────┐
+        │               │               │               │                │               │
+   CONTIGUOUS      PAIR / GROUP     [start,end]      SORTED /        VALUES ARE      REPEATED
+   SUBARRAY /      SUMMING TO      RANGES GIVEN     SEARCHABLE      INDICES/BITS     OVERLAPPING
+   SUBSTRING          TARGET      ("intervals")        SPACE         (1..N, XOR)     SUBPROBLEMS
+        │               │               │               │                │               │
+        ▼               ▼               ▼               ▼                ▼               ▼
+  Window/Prefix?   size fixed?      Sort by START     Binary Search   Cyclic Sort /    DP / Memo
+        │            or 2/3/4       or END, then     (target, first/  In-place mark /  (→ separate
+   ┌────┴────┐        numbers?        sweep/merge      last, rotated,   XOR / Boyer-     DP chart)
+ Sum only  Has        │                                on-answer)       Moore
+ no gaps   condition  ▼
+   │       (max/min/  HashMap (2)
+   ▼       distinct)  or Sort+2Ptr(3,4)
+ SLIDING     │
+ WINDOW      ▼
+          need K-th/  need contiguous
+          Top-K/order sum property?
+             │             │
+             ▼             ▼
+           HEAP        PREFIX SUM
+                        (+HashMap / +Modulo / +XOR)
+
+        Need next/previous greater or smaller element while scanning?
+                                       │
+                                       ▼
+                             MONOTONIC STACK / DEQUE
+</pre>
+</div>
+<div class="footnote">This is the 30-second triage map. Every branch is expanded into a full mini chart in Layer 3. HashMap and Sorting are cross-cutting "supporting" techniques — they show up inside almost every branch above.</div>
+
+<div class="fam-head avoid-break"><h3>One-line recognition table (fast lookup)</h3></div>
+<table class="avoid-break">
+<tr><th style="width:34%">If the problem says…</th><th>Think</th></tr>
+<tr><td class="mono">contiguous + longest/shortest + condition</td><td>Sliding Window</td></tr>
+<tr><td class="mono">subarray sum = K / divisible by K</td><td>Prefix Sum + HashMap / Modulo</td></tr>
+<tr><td class="mono">two numbers sum to target (unsorted)</td><td>HashMap</td></tr>
+<tr><td class="mono">3 or 4 numbers sum to target</td><td>Sort + Two Pointers</td></tr>
+<tr><td class="mono">[start,end] + merge / overlap</td><td>Sort by START ↑</td></tr>
+<tr><td class="mono">[start,end] + max non-overlapping / min removals / min arrows</td><td>Sort by END ↑ + Greedy</td></tr>
+<tr><td class="mono">"minimum possible X" / "smallest X such that feasible(X)"</td><td>Binary Search on Answer</td></tr>
+<tr><td class="mono">next / previous greater / smaller</td><td>Monotonic Stack</td></tr>
+<tr><td class="mono">max/min of every fixed window</td><td>Monotonic Deque</td></tr>
+<tr><td class="mono">Kth largest / smallest / Top-K / K closest</td><td>Heap (or Quickselect)</td></tr>
+<tr><td class="mono">values are exactly 1..N</td><td>Cyclic Sort / Index Placement</td></tr>
+<tr><td class="mono">one element appears once, rest appear twice</td><td>XOR</td></tr>
+<tr><td class="mono">element appears &gt; n/2 times</td><td>Boyer-Moore Voting</td></tr>
+<tr><td class="mono">maximum subarray sum</td><td>Kadane</td></tr>
+</table>
+
+<!-- ============ LAYER 2 ============ -->
+<div class="page-break"></div>
+<div class="layer-head"><div><span class="num">LAYER 2</span><h2>Pattern Family Table</h2></div><div class="num">ALL FAMILIES AT A GLANCE</div></div>
+
+<table>
+<tr><th style="width:12%">Family</th><th style="width:22%">Recognition / Signal Words</th><th style="width:14%">Main Technique</th><th style="width:20%">Important Variants</th><th style="width:8%">Sorting?</th><th style="width:12%">Supporting DS</th><th style="width:12%">Typical Complexity</th></tr>
+<tr><td><b>Sliding Window</b> <span class="pill p-red">core</span></td><td>contiguous, longest/shortest, at most/exactly K</td><td>Two-pointer window</td><td>Fixed vs Variable, At-most-K, Frequency</td><td>No</td><td>HashMap/array counts</td><td>O(n) time, O(k) space</td></tr>
+<tr><td><b>Prefix Sum</b> <span class="pill p-red">core</span></td><td>range sum, subarray sum = K, static queries</td><td>Running accumulation</td><td>+HashMap, +Modulo, +XOR, Suffix, Diff Array</td><td>No</td><td>HashMap</td><td>O(n) time, O(n) space</td></tr>
+<tr><td><b>Two Pointers</b> <span class="pill p-red">core</span></td><td>sorted array, pair sum, palindrome, merge</td><td>Opposite/same-direction pointers</td><td>Opposite, Same-dir, Partition, Two arrays</td><td>Often</td><td>—</td><td>O(n) / O(n log n)</td></tr>
+<tr><td><b>Binary Search</b> <span class="pill p-red">core</span></td><td>sorted, "minimum/maximum possible", monotonic feasibility</td><td>Halving search space</td><td>Classic, Lower/Upper Bound, Rotated, On-Answer, Peak</td><td>Yes (array) / N/A (answer space)</td><td>—</td><td>O(log n)</td></tr>
+<tr><td><b>Intervals</b> <span class="pill p-red">core</span></td><td>[start,end] pairs, merge, overlap, scheduling</td><td>Sort + sweep/greedy</td><td>Merge, Insert, Intersection, Scheduling, Sweep Line</td><td>Yes (start or end)</td><td>Heap (meeting rooms)</td><td>O(n log n)</td></tr>
+<tr><td><b>Heap</b> <span class="pill p-orange">important</span></td><td>Top K, Kth element, median, K-way merge</td><td>Min/Max heap</td><td>Top-K, Two Heaps, K-way Merge, Quickselect</td><td>No</td><td>Heap</td><td>O(n log k)</td></tr>
+<tr><td><b>Monotonic Stack</b> <span class="pill p-orange">important</span></td><td>next/previous greater/smaller, histogram</td><td>Stack keeping monotonic order</td><td>Next/Prev Greater/Smaller, Contribution, Histogram</td><td>No</td><td>Stack</td><td>O(n)</td></tr>
+<tr><td><b>HashMap</b> <span class="pill p-red">core</span></td><td>lookup, complement, frequency, grouping</td><td>O(1) average lookup</td><td>Frequency, Complement, Prefix-state, Grouping</td><td>No</td><td>Hash table</td><td>O(n) time, O(n) space</td></tr>
+<tr><td><b>Sorting</b> <span class="pill p-red">core</span></td><td>enabling condition, custom order, comparisons</td><td>Sort then scan/greedy/2ptr</td><td>+2Ptr, +Greedy, +Binary Search, +Sweep, Custom comparator</td><td>Yes</td><td>—</td><td>O(n log n)</td></tr>
+<tr><td><b>Greedy</b> <span class="pill p-orange">important</span></td><td>local optimal choice provably safe</td><td>Choose best-now, never revisit</td><td>Interval, Sorting, Reachability, Counting/Balancing</td><td>Often</td><td>Heap/Stack sometimes</td><td>O(n log n)</td></tr>
+<tr><td><b>Special Value/Index</b> <span class="pill p-green">specialized</span></td><td>values in 1..N, one unique value, majority element</td><td>Cyclic sort / XOR / in-place marking</td><td>Cyclic Sort, In-place marking, XOR, Boyer-Moore</td><td>No</td><td>—</td><td>O(n) time, O(1) space</td></tr>
+<tr><td><b>Partitioning</b> <span class="pill p-green">specialized</span></td><td>segregate by condition, 3-way split</td><td>In-place pointer swap</td><td>2-way, 3-way (Dutch Flag), Quickselect partition</td><td>No</td><td>—</td><td>O(n)</td></tr>
+<tr><td><b>Range/Data Structure</b> <span class="pill p-green">specialized</span></td><td>many queries, updates + queries mixed</td><td>Prefix Sum / Diff Array / Fenwick</td><td>Static query, Range update, Point-update+range-query</td><td>No</td><td>Fenwick/Segment Tree</td><td>O(log n) per op (Fenwick)</td></tr>
+<tr><td><b>Kadane</b> <span class="pill p-red">core</span></td><td>maximum/minimum subarray sum</td><td>Running max, reset if negative</td><td>Max product variant, circular variant</td><td>No</td><td>—</td><td>O(n)</td></tr>
+<tr><td><b>Divide &amp; Conquer</b> <span class="pill p-green">specialized</span></td><td>split-solve-combine, closest pair, inversions</td><td>Recursive split</td><td>Merge-based counting, max-subarray D&amp;C</td><td>Sometimes</td><td>—</td><td>O(n log n)</td></tr>
+<tr><td><b>Backtracking</b> <span class="pill p-green">specialized</span></td><td>all subsets/permutations/combinations</td><td>DFS + undo choice</td><td>Subsets, Permutations, Combinations, Partition</td><td>No</td><td>Recursion stack</td><td>O(2^n) / O(n!)</td></tr>
+<tr><td><b>DP</b> <span class="pill p-orange">important (own chart)</span></td><td>overlapping subproblems, optimal substructure</td><td>Memoized recursion / tabulation</td><td>1D, 2D, Knapsack, Subsequence, Grid, Interval, State-machine, Bitmask</td><td>No</td><td>Memo table</td><td>Varies</td></tr>
+</table>
+
+<!-- ============ LAYER 3 ============ -->
+<div class="page-break"></div>
+<div class="layer-head"><div><span class="num">LAYER 3</span><h2>Detailed Mini Charts</h2></div><div class="num">WHEN → RECOGNITION → VARIANTS → TECHNIQUE → KEY CONDITION → TEMPLATE</div></div>
+
+<!-- SLIDING WINDOW -->
+<div class="fam-head avoid-break"><h3>1. Sliding Window <span class="pill p-red">🔴 very common</span></h3></div>
+
+<pre class="tree">
+SLIDING WINDOW
+│
+├── Fixed Size
+│    ├── Sum            (e.g. max sum of size-k subarray)
+│    ├── Count           
+│    ├── Max/Min  → needs Monotonic Deque, NOT plain window
+│    └── Frequency        (anagram-in-window checks)
+│
+├── Variable Size
+│    ├── Longest valid window     (expand while valid, shrink when broken)
+│    ├── Shortest valid window    (shrink aggressively once valid)
+│    ├── At most K distinct/violations
+│    ├── At least K where applicable
+│    ├── No duplicates
+│    └── Frequency constraints (char counts, ratios)
+│
+└── Counting
+     ├── At most K
+     ├── Exactly K   →  atMost(K) − atMost(K−1)
+     └── Binary-array style constraints (count of 1s/0s in window)
+</pre>
+
+<div class="signalbox"><span class="k">Signal words</span> — "contiguous", "subarray", "substring", "longest", "shortest", "at most K", "without repeating", "window"</div>
+
+<div class="card avoid-break"><div class="k">When it works</div><div class="v">The validity of a window is <b>monotonic</b> as you slide — extending the window can only make an already-invalid condition worse (or stay the same), so the window's left edge never needs to move backward.</div></div>
+<div class="trap"><span class="k">When it does NOT work</span> Negative numbers break simple <b>sum</b>-based windows because adding an element does not monotonically increase the sum — shrinking the window is no longer guaranteed to help. In that case switch to <b>Prefix Sum + HashMap</b> instead (works for any sign).</div>
+
+<h4 class="sub">General template — variable-size, longest valid</h4>
+<pre class="code">left = 0
+best = 0
+state = {}                      <span class="cm"># frequency map / running condition</span>
+for right in range(n):
+    add(arr[right], state)      <span class="cm"># expand</span>
+    while not is_valid(state):  <span class="cm"># shrink while broken</span>
+        remove(arr[left], state)
+        left += 1
+    best = max(best, right - left + 1)</pre>
+
+<div class="grid2">
+<div class="card"><div class="k">Complexity</div><div class="v">O(n) time — each index enters/leaves window once. O(k) space for the state map.</div></div>
+<div class="card"><div class="k">Representative examples</div><div class="v">Longest Substring Without Repeating Characters, Minimum Window Substring, Max Consecutive Ones III, Fruit Into Baskets, Subarrays with K Different Integers (exactly-K trick)</div></div>
+</div>
+
+<!-- PREFIX -->
+<div class="fam-head avoid-break"><h3>2. Prefix Techniques <span class="pill p-red">🔴 very common</span></h3></div>
+<pre class="tree">
+PREFIX TECHNIQUES
+│
+├── Prefix Sum
+│    ├── Range sum queries (static)
+│    ├── Subarray sum problems
+│    ├── Many static range queries
+│    └── Prefix/Suffix combinations
+│
+├── Prefix Sum + HashMap
+│    ├── Subarray Sum = K            (store prefix→count)
+│    ├── Zero-sum subarray           (prefix repeats ⇒ zero-sum between)
+│    └── Count subarrays with sum in range/condition
+│
+├── Prefix Sum + Modulo
+│    ├── Subarray sum divisible by K
+│    └── Same remainder ⇒ divisible segment between
+│
+├── Prefix XOR
+│    └── Range/subarray XOR queries, "subarray XOR = K"
+│
+├── Prefix + Suffix
+│    ├── Product of Array Except Self
+│    ├── Left/right contribution problems
+│    └── Prefix-max + suffix-max (trapping rain water style)
+│
+└── Difference Array
+     ├── Range updates (add v to [l,r] in O(1))
+     └── Reconstruct final array via prefix sum of diff
+</pre>
+
+<div class="signalbox"><span class="k">Signal words</span> — "subarray sum equals", "divisible by K", "range sum query", "number of subarrays with", "range update"</div>
+
+<h4 class="sub">Decision rule</h4>
+<table class="avoid-break">
+<tr><th>Situation</th><th>Use</th></tr>
+<tr><td>Static range sum, no updates</td><td>Prefix Sum</td></tr>
+<tr><td>Count subarrays with sum = K (any sign)</td><td>Prefix Sum + HashMap</td></tr>
+<tr><td>Sum divisible by K / same-state repeats</td><td>Prefix Sum + Modulo (map remainder → first index)</td></tr>
+<tr><td>Subarray XOR condition</td><td>Prefix XOR + HashMap</td></tr>
+<tr><td>Range <i>updates</i>, sum only asked at the end</td><td>Difference Array</td></tr>
+<tr><td>Point update <b>and</b> range query interleaved</td><td>Fenwick Tree / BIT (see Range/DS section)</td></tr>
+</table>
+
+<h4 class="sub">Template — Subarray Sum = K</h4>
+<pre class="code">count = 0
+running = 0
+seen = {0: 1}          <span class="cm"># empty prefix</span>
+for x in arr:
+    running += x
+    count += seen.get(running - k, 0)
+    seen[running] = seen.get(running, 0) + 1</pre>
+
+<div class="trap"><span class="k">Common trap</span> Forgetting to seed <code>seen = {0: 1}</code> — this accounts for subarrays that start at index 0 and sum exactly to K.</div>
+<div class="card"><div class="k">Complexity / Examples</div><div class="v">O(n) time, O(n) space. Examples: Subarray Sum Equals K, Continuous Subarray Sum, Product of Array Except Self, Range Sum Query — Immutable.</div></div>
+
+<!-- TWO POINTERS -->
+<div class="fam-head avoid-break"><h3>3. Two Pointers <span class="pill p-red">🔴 very common</span></h3></div>
+<pre class="tree">
+TWO POINTERS
+│
+├── Opposite Direction (l=0, r=n-1, move inward)
+│    ├── Sorted pair sum (== / &lt; / &gt; target)
+│    ├── 3Sum / 4Sum        (fix 1–2 elements, 2-ptr the rest)
+│    ├── Container With Most Water
+│    └── Palindrome check
+│
+├── Same Direction (slow/fast, both move forward)
+│    ├── Remove duplicates in-place
+│    ├── Move zeroes
+│    └── In-place filtering / compaction
+│
+├── Partition
+│    ├── Dutch National Flag (3-way)
+│    └── Partition around pivot (quickselect-style)
+│
+└── Two Sorted Arrays
+     ├── Merge (merge step of merge sort)
+     ├── Intersection
+     └── Compare / interleave
+</pre>
+
+<div class="signalbox"><span class="k">Signal words</span> — "sorted array", "pair/triplet/quadruplet sums to", "in-place", "without extra space", "palindrome"</div>
+<div class="card avoid-break"><div class="k">HashMap vs Two Pointers</div><div class="v">Unsorted + need <b>indices</b> preserved → HashMap (O(n), O(n) space). Already sorted, or sorting is cheap and indices don't matter → Two Pointers (O(1) extra space). Sorting <b>enables</b> two pointers by making "move which side" decidable in O(1).</div></div>
+
+<h4 class="sub">Template — opposite direction (pair sum)</h4>
+<pre class="code">l, r = 0, len(arr) - 1
+while l < r:
+    s = arr[l] + arr[r]
+    if s == target: <span class="cm"># record / return</span>
+        l += 1; r -= 1
+    elif s < target:
+        l += 1
+    else:
+        r -= 1</pre>
+<div class="card"><div class="k">Complexity / Examples</div><div class="v">O(n) after O(n log n) sort. Examples: Two Sum II, 3Sum, Container With Most Water, Trapping Rain Water (two-pointer variant), Sort Colors.</div></div>
+
+<!-- BINARY SEARCH -->
+<div class="fam-head avoid-break"><h3>4. Binary Search <span class="pill p-red">🔴 very common</span></h3></div>
+<pre class="tree">
+BINARY SEARCH
+│
+├── Classic Search
+│    ├── Find target (exact)
+│    ├── First occurrence
+│    ├── Last occurrence
+│    ├── Lower Bound  (first index with value >= x)
+│    └── Upper Bound  (first index with value > x)
+│
+├── Boundary / First-True Search  (search over a boolean predicate)
+│
+├── Rotated Sorted Array
+│    ├── Search in rotated array
+│    ├── Find minimum (rotation point)
+│    └── Handle duplicates (worst case O(n))
+│
+├── Binary Search on Answer   ⭐ most missed pattern
+│    ├── Minimize the maximum        (e.g. split array, ship capacity)
+│    ├── Maximize the minimum        (e.g. aggressive cows / magnetic force)
+│    ├── Minimum feasible X
+│    └── Maximum feasible X
+│
+└── Structural Binary Search
+     ├── Peak element
+     └── Mountain array (find peak / search in mountain)
+</pre>
+
+<div class="signalbox"><span class="k">Recognizing Binary Search on Answer</span> — the array itself is NOT sorted, but the <b>answer space</b> is: as X increases, <code>feasible(X)</code> flips from false → true (or true → false) exactly once.<br>
+Signal words: <i>"minimum possible", "maximum possible", "smallest X such that...", "largest X such that...", "can we achieve X?", "feasible(X)"</i></div>
+
+<h4 class="sub">Template — classic lower bound</h4>
+<pre class="code">lo, hi = 0, n
+while lo < hi:
+    mid = (lo + hi) // 2
+    if arr[mid] >= target:
+        hi = mid
+    else:
+        lo = mid + 1
+<span class="cm"># lo == first index with arr[lo] >= target</span></pre>
+
+<h4 class="sub">Template — binary search on answer (minimize feasible max)</h4>
+<pre class="code">lo, hi = min_possible, max_possible
+while lo < hi:
+    mid = (lo + hi) // 2
+    if feasible(mid):     <span class="cm"># monotonic predicate</span>
+        hi = mid
+    else:
+        lo = mid + 1
+answer = lo</pre>
+<div class="trap"><span class="k">Common trap</span> Confusing "search a value in an array" with "search an answer over a range". The array-search version needs the array sorted; the on-answer version needs <code>feasible()</code> to be monotonic — the array doesn't need to be sorted at all.</div>
+<div class="card"><div class="k">Complexity / Examples</div><div class="v">O(log n) or O(n log(range)) for on-answer. Examples: Search in Rotated Sorted Array, Koko Eating Bananas, Split Array Largest Sum, Capacity To Ship Packages, Find Peak Element.</div></div>
+
+<!-- INTERVALS -->
+<div class="fam-head avoid-break"><h3>5. Intervals <span class="pill p-red">🔴 very common</span></h3></div>
+<pre class="tree">
+INTERVALS
+│
+├── Merge overlapping        → Sort by START ↑
+├── Check overlap            → Sort by START ↑
+├── Insert interval          → already sorted: Before / Overlap / After
+├── Intersection             → Two pointers over two sorted lists
+├── Maximum non-overlapping  → Sort by END ↑ + Greedy
+├── Minimum removals         → Sort by END ↑
+├── Minimum arrows to burst  → Sort by END ↑ + Greedy
+├── Meeting Rooms (feasible?)→ Sort by START + Min-Heap of end times
+├── Max simultaneous overlap → Sweep Line (+1 at start, −1 at end)
+├── Free / common time       → Sort START + merge + read gaps
+└── Containment               → START ↑, END ↓ on ties
+</pre>
+
+<div class="signalbox"><span class="k">Signal words</span> — "[start, end]", "merge", "overlap", "meetings", "non-overlapping", "arrows", "free time"</div>
+
+<h4 class="sub">Overlap conditions — memorize exactly</h4>
+<table class="avoid-break">
+<tr><th>Rule</th><th class="mono">Formula</th><th>Notes</th></tr>
+<tr><td>Overlap (closed intervals)</td><td class="mono">start2 &lt;= end1</td><td>touching endpoints count as overlap</td></tr>
+<tr><td>No overlap</td><td class="mono">start2 &gt; end1</td><td>strict — touching does NOT count</td></tr>
+<tr><td>General intersection</td><td class="mono">max(s1,s2) &lt;= min(e1,e2)</td><td>if true, intersection = [max(s),min(e)]</td></tr>
+</table>
+<div class="trap"><span class="k">Common trap</span> Whether to use <code>&lt;</code> or <code>&lt;=</code> depends on whether touching endpoints (e.g. [1,3] and [3,5]) count as overlapping. Read the problem statement carefully — this single character flips the answer.</div>
+
+<h4 class="sub">Template — merge overlapping</h4>
+<pre class="code">intervals.sort(key=lambda x: x[0])
+merged = [intervals[0]]
+for s, e in intervals[1:]:
+    if s <= merged[-1][1]:
+        merged[-1][1] = max(merged[-1][1], e)
+    else:
+        merged.append([s, e])</pre>
+<div class="card"><div class="k">Complexity / Examples</div><div class="v">O(n log n) for the sort, O(n) sweep. Examples: Merge Intervals, Insert Interval, Non-overlapping Intervals, Minimum Number of Arrows, Meeting Rooms II.</div></div>
+
+<!-- HEAP -->
+<div class="fam-head avoid-break"><h3>6. Heap <span class="pill p-orange">🟠 important</span></h3></div>
+<pre class="tree">
+HEAP
+│
+├── Top K
+│    ├── K largest  (min-heap of size K)
+│    ├── K smallest (max-heap of size K)
+│    ├── K most frequent (heap on frequency)
+│    └── K closest (heap on distance)
+│
+├── Kth Element
+│    ├── Kth largest    → min-heap size K, or Quickselect
+│    └── Kth smallest   → max-heap size K, or Quickselect
+│
+├── Two Heaps
+│    └── Running median (max-heap for lower half, min-heap for upper half)
+│
+├── K-way Merge
+│    ├── Merge K sorted arrays
+│    ├── Merge K sorted lists
+│    └── Kth smallest in sorted matrix / merged set
+│
+└── Scheduling / Resource allocation (min-heap of end times / next free slot)
+</pre>
+<div class="signalbox"><span class="k">Signal words</span> — "top K", "K closest", "K most frequent", "median of a stream", "merge K sorted"</div>
+<div class="card avoid-break"><div class="k">Heap vs Quickselect</div><div class="v">Need the answer <b>once</b>, array is static → Quickselect averages O(n). Need the Top-K <b>repeatedly</b>, or data is streaming/online → Heap, O(n log k), supports incremental updates.</div></div>
+<h4 class="sub">Template — Top K largest (min-heap of size K)</h4>
+<pre class="code">import heapq
+heap = []
+for x in arr:
+    heapq.heappush(heap, x)
+    if len(heap) > k:
+        heapq.heappop(heap)
+<span class="cm"># heap now holds the K largest elements</span></pre>
+<div class="card"><div class="k">Complexity / Examples</div><div class="v">O(n log k). Examples: Kth Largest Element in an Array, Top K Frequent Elements, Find Median from Data Stream, Merge K Sorted Lists.</div></div>
+
+<!-- MONOTONIC STACK -->
+<div class="fam-head avoid-break"><h3>7. Monotonic Stack <span class="pill p-orange">🟠 important</span></h3></div>
+<pre class="tree">
+MONOTONIC STACK
+│
+├── Next Greater   (Right / Left)
+├── Next Smaller   (Right / Left)
+├── Previous Greater / Smaller
+├── Contribution problems
+│    ├── Sum of subarray minimums
+│    └── Range contribution (element × range it dominates)
+├── Histogram
+│    └── Largest Rectangle in Histogram
+└── Stock Span / Daily Temperatures style
+</pre>
+<div class="signalbox"><span class="k">Recognition</span> "next" or "previous" + "greater" or "smaller" ⇒ Monotonic Stack. Fixed-window max/min ⇒ Monotonic <b>Deque</b> instead (below).</div>
+<h4 class="sub">Template — Next Greater Element (to the right)</h4>
+<pre class="code">stack = []              <span class="cm"># holds indices, values decreasing bottom→top</span>
+result = [-1] * n
+for i in range(n):
+    while stack and arr[stack[-1]] < arr[i]:
+        result[stack.pop()] = arr[i]
+    stack.append(i)</pre>
+<h4 class="sub">Template — Monotonic Deque (fixed window max)</h4>
+<pre class="code">from collections import deque
+dq = deque()             <span class="cm"># holds indices, values decreasing</span>
+for i, x in enumerate(arr):
+    while dq and arr[dq[-1]] <= x:
+        dq.pop()
+    dq.append(i)
+    if dq[0] <= i - k:
+        dq.popleft()
+    if i >= k - 1:
+        window_max = arr[dq[0]]</pre>
+<div class="card"><div class="k">Complexity / Examples</div><div class="v">O(n) amortized (each index pushed/popped once). Examples: Daily Temperatures, Largest Rectangle in Histogram, Sliding Window Maximum, Sum of Subarray Minimums.</div></div>
+
+<!-- HASHMAP -->
+<div class="fam-head avoid-break"><h3>HashMap — supporting technique <span class="pill p-red">🔴 everywhere</span></h3></div>
+<pre class="tree">
+HASHMAP
+│
+├── Frequency         (character/value counts)
+├── Lookup / Complement (Two Sum style: have I seen target−x?)
+├── Prefix State       (prefix sum/xor/remainder → first index or count)
+├── Grouping           (anagram groups, bucket by key)
+└── Index Tracking     (value → last seen index)
+</pre>
+<div class="card"><div class="k">Emphasis</div><div class="v">HashMap rarely stands alone — it's the glue: <span class="mono">Prefix Sum + HashMap</span>, <span class="mono">Sliding Window + HashMap</span>, <span class="mono">Frequency + HashMap</span>, <span class="mono">Two Sum + HashMap</span>. O(1) average lookup/insert, O(n) space.</div></div>
+
+<!-- SORTING -->
+<div class="fam-head avoid-break"><h3>8. Sorting <span class="pill p-red">🔴 very common</span></h3></div>
+<pre class="tree">
+SORTING
+│
+├── Sort + Two Pointer     (pair/triplet problems)
+├── Sort + Greedy          (interval scheduling)
+├── Sort + Binary Search   (search after establishing order)
+├── Sort + Sweep Line      (events processed in order)
+├── Custom Comparator      (non-trivial ordering rule)
+└── Multi-condition Sorting (tie-break keys)
+</pre>
+<h4 class="sub">Sort-key cheat lines</h4>
+<pre class="code">arr.sort(key=lambda x: x[0])            <span class="cm"># by start — merging intervals</span>
+arr.sort(key=lambda x: x[1])            <span class="cm"># by end — scheduling / max non-overlap</span>
+arr.sort(key=lambda x: (x[0], x[1]))    <span class="cm"># start asc, then end asc</span>
+arr.sort(key=lambda x: (x[0], -x[1]))   <span class="cm"># start asc, end desc — containment ties</span></pre>
+<table class="avoid-break">
+<tr><th>Situation</th><th>Sort by</th></tr>
+<tr><td>Merge intervals</td><td>start ascending</td></tr>
+<tr><td>Scheduling / max activities</td><td>end ascending</td></tr>
+<tr><td>Containment with equal starts</td><td>start ascending, end descending</td></tr>
+<tr><td>Custom multi-field ordering</td><td>tuple of keys, negate for descending</td></tr>
+</table>
+
+<!-- GREEDY -->
+<div class="fam-head avoid-break"><h3>9. Greedy <span class="pill p-orange">🟠 important</span></h3></div>
+<pre class="tree">
+GREEDY
+│
+├── Interval Greedy         (earliest end first)
+├── Sorting Greedy          (sort then take/skip)
+├── Reachability            (jump game style — track farthest reachable)
+├── Local Gain              (exchange argument — take best now)
+├── Counting/Balancing      (bracket balance, candy distribution)
+└── Constructive Greedy     (build answer directly, no backtrack)
+</pre>
+<div class="signalbox"><span class="k">Core recognition question</span> "Can I make a locally optimal choice that can be <b>proven</b> not to hurt the future?" If yes and provable (usually via exchange argument or matroid structure) → Greedy. If not provable → DP.</div>
+
+<!-- SPECIAL VALUE -->
+<div class="fam-head avoid-break"><h3>10. Special Value / Index Patterns <span class="pill p-green">🟢 specialized</span></h3></div>
+<pre class="tree">
+SPECIAL VALUE / INDEX PATTERNS
+│
+├── Values 1...N               → Cyclic Sort / Index Placement
+├── Value represents an index   → In-place marking (negate/offset)
+├── One unique among duplicates → XOR
+├── Two unique values           → XOR + partition by differing bit
+├── Missing number              → XOR or Cyclic Sort placement
+└── Majority element (> n/2)    → Boyer-Moore Voting
+</pre>
+<h4 class="sub">Template — Cyclic Sort</h4>
+<pre class="code">i = 0
+while i < n:
+    correct = arr[i] - 1
+    if arr[i] != arr[correct]:
+        arr[i], arr[correct] = arr[correct], arr[i]
+    else:
+        i += 1</pre>
+<h4 class="sub">Template — Boyer-Moore Majority Vote</h4>
+<pre class="code">candidate, count = None, 0
+for x in arr:
+    if count == 0:
+        candidate = x
+    count += 1 if x == candidate else -1</pre>
+<div class="card"><div class="k">Examples</div><div class="v">Find All Numbers Disappeared in an Array, Missing Number, Single Number, Single Number III, Majority Element.</div></div>
+
+<!-- PARTITIONING -->
+<div class="fam-head avoid-break"><h3>Partitioning <span class="pill p-green">🟢 specialized</span></h3></div>
+<pre class="tree">
+PARTITION
+│
+├── Two-way partition          (elements < pivot | >= pivot)
+├── Three-way partition        → Dutch National Flag (< , == , > pivot)
+├── Quickselect partition      (used inside quickselect for Kth element)
+└── Partition by condition     (even/odd, negative/positive, etc.)
+</pre>
+<h4 class="sub">Template — Dutch National Flag (3-way, e.g. Sort Colors)</h4>
+<pre class="code">low, mid, high = 0, 0, len(arr) - 1
+while mid <= high:
+    if arr[mid] == 0:
+        arr[low], arr[mid] = arr[mid], arr[low]; low += 1; mid += 1
+    elif arr[mid] == 1:
+        mid += 1
+    else:
+        arr[mid], arr[high] = arr[high], arr[mid]; high -= 1</pre>
+<div class="card"><div class="k">When better than full sort</div><div class="v">When the value domain is small/discrete (e.g. {0,1,2}) — partitioning achieves O(n) vs O(n log n) for a full sort, in a single pass with O(1) space.</div></div>
+
+<!-- RANGE / DS -->
+<div class="fam-head avoid-break"><h3>Range / Data Structure Section <span class="pill p-green">🟢 specialized</span></h3></div>
+<pre class="tree">
+RANGE / QUERY
+│
+├── Static range queries            → Prefix Sum
+├── Range updates                   → Difference Array
+├── Point update + range query      → Fenwick Tree (BIT)
+└── More complex range operations   → Segment Tree
+                                        (outside linear-DS scope —
+                                         treat as a future/separate chart)
+</pre>
+<h4 class="sub">Template — Fenwick Tree (point update, prefix query)</h4>
+<pre class="code">class Fenwick:
+    def __init__(self, n):
+        self.tree = [0] * (n + 1)
+    def update(self, i, delta):
+        i += 1
+        while i < len(self.tree):
+            self.tree[i] += delta
+            i += i & (-i)
+    def query(self, i):        <span class="cm"># prefix sum [0..i]</span>
+        i += 1
+        s = 0
+        while i > 0:
+            s += self.tree[i]
+            i -= i & (-i)
+        return s</pre>
+
+<!-- KADANE / D&C / BACKTRACK / DP -->
+<div class="fam-head avoid-break"><h3>Kadane · Divide &amp; Conquer · Backtracking · DP <span class="pill p-orange">🟠 important</span></h3></div>
+
+<h4 class="sub">Kadane — maximum subarray</h4>
+<pre class="code">best = cur = arr[0]
+for x in arr[1:]:
+    cur = max(x, cur + x)
+    best = max(best, cur)</pre>
+<div class="footnote">Variants: Maximum Product Subarray (track running min AND max, sign can flip), Circular Max Subarray (max of Kadane and total−minSubarray).</div>
+
+<h4 class="sub">Divide &amp; Conquer</h4>
+<div class="card"><div class="v"><b>Split</b> the problem in half → <b>Solve</b> each half recursively → <b>Combine</b> results (often the hard part, e.g. counting cross-boundary inversions). Typical array uses: Merge Sort / Count Inversions, Closest Pair of Points, Maximum Subarray (D&amp;C variant).</div></div>
+
+<h4 class="sub">Backtracking</h4>
+<div class="card"><div class="v">DFS + undo the last choice. Core shapes: Subsets, Permutations, Combinations, Partition (e.g. Palindrome Partitioning), Constraint search (N-Queens style). Prune early whenever possible.</div></div>
+
+<h4 class="sub">Dynamic Programming — <span style="color:#c0392b">too large for this chart → Separate DP Master Chart</span></h4>
+<table class="avoid-break">
+<tr><th>Category</th><th>Typical signal</th></tr>
+<tr><td>1D DP</td><td>decision at each index depends on a few previous states</td></tr>
+<tr><td>2D DP</td><td>two indices/pointers evolve together (two strings, grid)</td></tr>
+<tr><td>Knapsack</td><td>choose subset under a capacity constraint</td></tr>
+<tr><td>Subsequence</td><td>LCS, LIS-style comparisons</td></tr>
+<tr><td>String DP</td><td>edit distance, palindromic substrings</td></tr>
+<tr><td>Grid DP</td><td>paths/min-cost moving through a 2D grid</td></tr>
+<tr><td>Interval DP</td><td>answer built from optimal splits of a range</td></tr>
+<tr><td>State Machine DP</td><td>buy/sell stock with cooldown/fee style states</td></tr>
+<tr><td>Bitmask DP</td><td>small N, subsets as state (≤ ~20 elements)</td></tr>
+</table>
+
+<!-- ============ LAYER 4 ============ -->
+<div class="page-break"></div>
+<div class="layer-head"><div><span class="num">LAYER 4</span><h2>Template Bank</h2></div><div class="num">GENERAL, REUSABLE PYTHON</div></div>
+
+<h4 class="sub">HashMap lookup / complement</h4>
+<pre class="code">seen = {}
+for i, x in enumerate(arr):
+    if target - x in seen:
+        return [seen[target - x], i]
+    seen[x] = i</pre>
+
+<h4 class="sub">Frequency map</h4>
+<pre class="code">from collections import Counter
+freq = Counter(arr)</pre>
+
+<h4 class="sub">Two Pointer (opposite direction)</h4>
+<pre class="code">l, r = 0, len(arr) - 1
+while l < r:
+    <span class="cm"># decide which side to move based on condition</span>
+    l += 1  <span class="cm"># or r -= 1</span></pre>
+
+<h4 class="sub">Sliding Window (variable, longest valid)</h4>
+<pre class="code">left = 0; best = 0; state = {}
+for right in range(len(arr)):
+    add(arr[right], state)
+    while not is_valid(state):
+        remove(arr[left], state); left += 1
+    best = max(best, right - left + 1)</pre>
+
+<h4 class="sub">Prefix Sum</h4>
+<pre class="code">prefix = [0] * (len(arr) + 1)
+for i, x in enumerate(arr):
+    prefix[i + 1] = prefix[i] + x
+<span class="cm"># range sum [l, r] inclusive = prefix[r+1] - prefix[l]</span></pre>
+
+<h4 class="sub">Prefix Sum + HashMap</h4>
+<pre class="code">seen = {0: 1}; running = 0; count = 0
+for x in arr:
+    running += x
+    count += seen.get(running - k, 0)
+    seen[running] = seen.get(running, 0) + 1</pre>
+
+<h4 class="sub">Prefix Modulo</h4>
+<pre class="code">seen = {0: 1}; running = 0; count = 0
+for x in arr:
+    running = (running + x) % k
+    count += seen.get(running, 0)
+    seen[running] = seen.get(running, 0) + 1</pre>
+
+<h4 class="sub">Prefix XOR</h4>
+<pre class="code">seen = {0: 1}; running = 0; count = 0
+for x in arr:
+    running ^= x
+    count += seen.get(running ^ k, 0)
+    seen[running] = seen.get(running, 0) + 1</pre>
+
+<h4 class="sub">Binary Search (lower bound)</h4>
+<pre class="code">lo, hi = 0, len(arr)
+while lo < hi:
+    mid = (lo + hi) // 2
+    if arr[mid] >= target:
+        hi = mid
+    else:
+        lo = mid + 1</pre>
+
+<h4 class="sub">Binary Search on Answer</h4>
+<pre class="code">lo, hi = low_bound, high_bound
+while lo < hi:
+    mid = (lo + hi) // 2
+    if feasible(mid):
+        hi = mid
+    else:
+        lo = mid + 1
+answer = lo</pre>
+
+<h4 class="sub">Rotated Binary Search</h4>
+<pre class="code">lo, hi = 0, len(arr) - 1
+while lo <= hi:
+    mid = (lo + hi) // 2
+    if arr[mid] == target:
+        return mid
+    if arr[lo] <= arr[mid]:            <span class="cm"># left half sorted</span>
+        if arr[lo] <= target < arr[mid]:
+            hi = mid - 1
+        else:
+            lo = mid + 1
+    else:                               <span class="cm"># right half sorted</span>
+        if arr[mid] < target <= arr[hi]:
+            lo = mid + 1
+        else:
+            hi = mid - 1</pre>
+
+<h4 class="sub">Heap Top-K</h4>
+<pre class="code">import heapq
+heap = []
+for x in arr:
+    heapq.heappush(heap, x)
+    if len(heap) > k:
+        heapq.heappop(heap)</pre>
+
+<h4 class="sub">Two Heaps (running median)</h4>
+<pre class="code">import heapq
+lo, hi = [], []                          <span class="cm"># lo: max-heap (negated), hi: min-heap</span>
+def add(x):
+    heapq.heappush(lo, -x)
+    heapq.heappush(hi, -heapq.heappop(lo))
+    if len(hi) > len(lo):
+        heapq.heappush(lo, -heapq.heappop(hi))
+def median():
+    return -lo[0] if len(lo) > len(hi) else (-lo[0] + hi[0]) / 2</pre>
+
+<h4 class="sub">Monotonic Stack</h4>
+<pre class="code">stack = []; result = [-1] * len(arr)
+for i, x in enumerate(arr):
+    while stack and arr[stack[-1]] < x:
+        result[stack.pop()] = x
+    stack.append(i)</pre>
+
+<h4 class="sub">Monotonic Deque</h4>
+<pre class="code">from collections import deque
+dq = deque()
+for i, x in enumerate(arr):
+    while dq and arr[dq[-1]] <= x:
+        dq.pop()
+    dq.append(i)
+    if dq[0] <= i - k:
+        dq.popleft()</pre>
+
+<h4 class="sub">Merge Intervals</h4>
+<pre class="code">intervals.sort(key=lambda x: x[0])
+merged = [intervals[0]]
+for s, e in intervals[1:]:
+    if s <= merged[-1][1]:
+        merged[-1][1] = max(merged[-1][1], e)
+    else:
+        merged.append([s, e])</pre>
+
+<h4 class="sub">Interval Scheduling (max non-overlapping)</h4>
+<pre class="code">intervals.sort(key=lambda x: x[1])       <span class="cm"># by end</span>
+count = 0; last_end = float('-inf')
+for s, e in intervals:
+    if s >= last_end:
+        count += 1; last_end = e</pre>
+
+<h4 class="sub">Sweep Line (max overlap)</h4>
+<pre class="code">events = []
+for s, e in intervals:
+    events.append((s, 1)); events.append((e, -1))
+events.sort()
+cur = 0; peak = 0
+for _, delta in events:
+    cur += delta
+    peak = max(peak, cur)</pre>
+
+<h4 class="sub">Cyclic Sort</h4>
+<pre class="code">i = 0
+while i < len(arr):
+    correct = arr[i] - 1
+    if arr[i] != arr[correct]:
+        arr[i], arr[correct] = arr[correct], arr[i]
+    else:
+        i += 1</pre>
+
+<h4 class="sub">In-place marking (value as index)</h4>
+<pre class="code">for x in arr:
+    idx = abs(x) - 1
+    if arr[idx] > 0:
+        arr[idx] = -arr[idx]
+<span class="cm"># indices left positive correspond to missing values</span></pre>
+
+<h4 class="sub">XOR</h4>
+<pre class="code">result = 0
+for x in arr:
+    result ^= x</pre>
+
+<h4 class="sub">Boyer-Moore Majority Vote</h4>
+<pre class="code">candidate, count = None, 0
+for x in arr:
+    if count == 0:
+        candidate = x
+    count += 1 if x == candidate else -1</pre>
+
+<h4 class="sub">Difference Array</h4>
+<pre class="code">diff = [0] * (n + 1)
+for l, r, v in updates:
+    diff[l] += v
+    diff[r + 1] -= v
+result = [0] * n
+running = 0
+for i in range(n):
+    running += diff[i]
+    result[i] = running</pre>
+
+<h4 class="sub">Fenwick Tree (BIT)</h4>
+<pre class="code">class Fenwick:
+    def __init__(self, n):
+        self.t = [0] * (n + 1)
+    def update(self, i, delta):
+        i += 1
+        while i < len(self.t):
+            self.t[i] += delta; i += i & (-i)
+    def query(self, i):
+        i += 1; s = 0
+        while i > 0:
+            s += self.t[i]; i -= i & (-i)
+        return s</pre>
+
+<h4 class="sub">Kadane</h4>
+<pre class="code">best = cur = arr[0]
+for x in arr[1:]:
+    cur = max(x, cur + x)
+    best = max(best, cur)</pre>
+
+<h4 class="sub">Quickselect (Kth largest)</h4>
+<pre class="code">import random
+def quickselect(arr, k):                  <span class="cm"># k-th largest, 1-indexed</span>
+    target = len(arr) - k
+    lo, hi = 0, len(arr) - 1
+    while True:
+        pivot = arr[random.randint(lo, hi)]
+        left, mid, right = [], [], []
+        for x in arr[lo:hi+1]:
+            if x < pivot: left.append(x)
+            elif x == pivot: mid.append(x)
+            else: right.append(x)
+        if target < lo + len(left):
+            arr[lo:hi+1] = left + mid + right; hi = lo + len(left) - 1
+        elif target < lo + len(left) + len(mid):
+            return pivot
+        else:
+            arr[lo:hi+1] = left + mid + right; lo = lo + len(left) + len(mid)</pre>
+
+<h4 class="sub">Backtracking (subsets skeleton)</h4>
+<pre class="code">def backtrack(start, path, arr, result):
+    result.append(path[:])
+    for i in range(start, len(arr)):
+        path.append(arr[i])
+        backtrack(i + 1, path, arr, result)
+        path.pop()                        <span class="cm"># undo the choice</span></pre>
+
+<h4 class="sub">Basic DP (1D, tabulation skeleton)</h4>
+<pre class="code">dp = [0] * (n + 1)
+dp[0] = base_case
+for i in range(1, n + 1):
+    dp[i] = transition(dp[i - 1], arr[i - 1])
+answer = dp[n]</pre>
+
+<!-- ============ QUICK REFERENCE ============ -->
+<div class="page-break"></div>
+<div class="layer-head"><div><span class="num">QUICK REFERENCE</span><h2>Signal-Word → Pattern Map</h2></div><div class="num">FINAL SCAN BEFORE A CONTEST/INTERVIEW</div></div>
+
+<table>
+<tr><th style="width:40%">Trigger phrase in the problem</th><th>Pattern</th></tr>
+<tr><td class="mono">"contiguous" + "longest" + condition</td><td>Sliding Window</td></tr>
+<tr><td class="mono">"subarray sum = K"</td><td>Prefix Sum + HashMap</td></tr>
+<tr><td class="mono">"3 numbers + target"</td><td>Sort + Two Pointer</td></tr>
+<tr><td class="mono">"[start, end]" + "merge"</td><td>Sort by Start</td></tr>
+<tr><td class="mono">"[start, end]" + "maximum non-overlap"</td><td>Sort by End + Greedy</td></tr>
+<tr><td class="mono">"minimum possible X"</td><td>Binary Search on Answer (if feasibility is monotonic)</td></tr>
+<tr><td class="mono">"next greater"</td><td>Monotonic Stack</td></tr>
+<tr><td class="mono">"fixed window maximum"</td><td>Monotonic Deque</td></tr>
+<tr><td class="mono">"values 1...N"</td><td>Cyclic Sort / Index Placement</td></tr>
+<tr><td class="mono">"one number appears once, others twice"</td><td>XOR</td></tr>
+<tr><td class="mono">"majority element (&gt; n/2)"</td><td>Boyer-Moore</td></tr>
+<tr><td class="mono">"top K" / "K closest" / "K most frequent"</td><td>Heap</td></tr>
+<tr><td class="mono">"median of a stream"</td><td>Two Heaps</td></tr>
+<tr><td class="mono">"merge K sorted"</td><td>Heap (K-way merge)</td></tr>
+<tr><td class="mono">"in-place" + "sorted 0/1/2 values"</td><td>Dutch National Flag</td></tr>
+<tr><td class="mono">"range update" then "read final array"</td><td>Difference Array</td></tr>
+<tr><td class="mono">"point update" interleaved with "range query"</td><td>Fenwick Tree</td></tr>
+<tr><td class="mono">"maximum subarray sum"</td><td>Kadane</td></tr>
+<tr><td class="mono">"all subsets / permutations / combinations"</td><td>Backtracking</td></tr>
+<tr><td class="mono">"overlapping subproblems", "count ways", "min/max cost to reach"</td><td>DP (see separate DP chart)</td></tr>
+</table>
+
+<div class="footnote" style="margin-top:14px; text-align:center;">— End of Array &amp; String Pattern Cheat Sheet · Priority key: <span class="pill p-red">🔴 core / very common</span> <span class="pill p-orange">🟠 important</span> <span class="pill p-green">🟢 specialized</span> —</div>
+
+</body>
+</html>
